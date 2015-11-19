@@ -10,6 +10,27 @@ For example: create new image with 1024 x 768 pixels.
 - `ColorImage imgRGB32bits = ImageFactory.createColorImage(1024, 768);`
 - `RealImage imgFloat = ImageFactory.createRealImage(1024, 768);`
 
+```java
+import mmlib4j.images.*;
+public class ExampleCreateNewImage{
+   
+   GrayScaleImage img = ImageFactory.createGrayScaleImage(ImageFactory.DEPTH_8BITS, 1024, 768);
+
+   //processing => generating random gray levels
+   for(int x=0; x < img.getWidth(); x++){
+         for(int y=0; y < img.getHeight(); y++){
+               int valor = (int) (Math.random() * 256);
+               img.setPixel(x, y, valor);
+         }
+   }
+
+   //alternatively
+   for(int pixel=0; pixel < img.getSize(); pixel++){
+         int valor = (int) (Math.random() * 256);
+          img.setPixel(pixel, valor);
+   }
+}
+```
 
 For example: create new reference for the object `pixels[]` of the an image with 1024 x 768 pixels.
 - `BinaryImage img1Bit = ImageFactory.createReferenceBinaryImage(pixels, 1024, 768);`
@@ -24,7 +45,6 @@ For example: create new copy from an object (BinaryImage, GrayScaleImage, ColorI
 - `GrayScaleImage imgNewGray = ImageFactory.createCopyGrayScaleImage(obj);`
 - `ColorImage imgNewColor = ImageFactory.createCopyColorImage(obj);`
 - `RealImage imgNewReal = ImageFactory.createCopyRealImage(obj);`
-
 
 
 
