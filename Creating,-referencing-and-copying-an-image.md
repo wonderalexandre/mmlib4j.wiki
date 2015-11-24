@@ -12,6 +12,7 @@ For example: create new image with 1024 x 768 pixels.
 
 ```java
 import mmlib4j.images.*;
+import mmlib4j.images.impl.*;
 public class ExampleCreateNewImage{
    
    GrayScaleImage img = ImageFactory.createGrayScaleImage(ImageFactory.DEPTH_8BITS, 1024, 768);
@@ -45,6 +46,5 @@ For example: create new copy from an object (BinaryImage, GrayScaleImage, ColorI
 - `GrayScaleImage imgNewGray = ImageFactory.createCopyGrayScaleImage(obj);`
 - `ColorImage imgNewColor = ImageFactory.createCopyColorImage(obj);`
 - `RealImage imgNewReal = ImageFactory.createCopyRealImage(obj);`
-
 
 
