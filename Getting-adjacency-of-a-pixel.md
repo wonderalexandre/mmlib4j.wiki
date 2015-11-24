@@ -51,6 +51,7 @@ public class ExampleGetAdjacency{
        }
         imgOut.setPixel(p, sum / adj.getSize());
      }
+   
       //alternatively
       for(int x=0; x < img.getWidth(); x++){
           for(int y=0; y < img.getHeight(); y++){
@@ -61,5 +62,19 @@ public class ExampleGetAdjacency{
             imgOut.setPixel(x, y, sum / adj.getSize());
          }
       }
+
+      //alternatively
+      for(int x=0; x < img.getWidth(); x++){
+          for(int y=0; y < img.getHeight(); y++){
+            int sum = 0;
+            for(int i=0; i < adj.getSize(); i++){
+               int offsetX = adj.getX(i);
+               int offsetY = adj.getY(i);
+               sum += img.getPixel(x+offsetX, y+offsetY);
+             }
+             imgOut.setPixel(x, y, sum / adj.getSize());
+         }
+      }
+
 }
 ```
