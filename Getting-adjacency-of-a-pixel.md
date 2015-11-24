@@ -1,9 +1,10 @@
 Using the `AdjacencyRelation` class to get adjacency relation on pixels.
 
-The adjacency relation data are stored in a deslocation matrix.
+The adjacency relation data are stored in a offset array.
 
 For example: get a new four adjacency relation.
 - `AdjacencyRelation adj = AdjacencyRelation.getAdjacency4();`
+
 
 ```java
 import mmlib4j.images.*;
