@@ -37,7 +37,9 @@ An example of mean filter using a 4-connectivity adjacency relation.
 
 ```java
 import mmlib4j.images.*;
-public class ExampleGetAdjacency{
+import mmlib4j.images.impl.*;
+import mmlib4j.utils.*;
+public class ExampleMeanFilter{
    
    AdjacencyRelation adj = AdjacencyRelation.getAdjacency4();
 
