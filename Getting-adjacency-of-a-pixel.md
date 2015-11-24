@@ -2,8 +2,36 @@ Using the `AdjacencyRelation` class to get adjacency relation on pixels.
 
 The adjacency relation data are stored in a offset array.
 
-For example: get a new four adjacency relation.
+For example: get a new 4-connectivity adjacency relation.
 - `AdjacencyRelation adj = AdjacencyRelation.getAdjacency4();`
+
+The offset (displacements) array can be accessed by
+
+```java
+ AdjacencyRelation adj = AdjacencyRelation.getAdjacency4();
+ for(int i=0; i < adj.getSize(); i++){
+    int offsetX = adj.getX(i);
+    int offsetY = adj.getY(i);
+ }
+```
+and contains the values
+
+|    |  -1      | 0  |  +1      |
+|------| ------ |:------:| ------:|
+|**-1** |  | (0,-1)  |  |
+|**0** |  (-1,0) | (0,0)  | (1,0) |
+|**+1** |  | (0,1)  |  |
+
+
+For example: get a other adjacency relation
+- `AdjacencyRelation adj = AdjacencyRelation.getAdjacency8(); \\8-connectivity`
+- `AdjacencyRelation adj = AdjacencyRelation.getCircular(distance); \\euclidean circle`
+- `AdjacencyRelation adj = AdjacencyRelation.getBox(width, height);`
+- `AdjacencyRelation adj = AdjacencyRelation.getHorizontal(line);`
+- `AdjacencyRelation adj = AdjacencyRelation.getVertical(row);`
+- `AdjacencyRelation adj= AdjacencyRelation.getCross(width, height);`
+
+
 
 
 ```java
@@ -34,11 +62,3 @@ public class ExampleGetAdjacency{
       }
 }
 ```
-
-For example: get a other adjacency relation
-- `AdjacencyRelation adj = AdjacencyRelation.getAdjacency8();`
-- `AdjacencyRelation adj = AdjacencyRelation.getCircular(distance);`
-- `AdjacencyRelation adj = AdjacencyRelation.getBox(width, height);`
-- `AdjacencyRelation adj = AdjacencyRelation.getHorizontal(line);`
-- `AdjacencyRelation adj = AdjacencyRelation.getVertical(row);`
-- `AdjacencyRelation adj= AdjacencyRelation.getCross(width, height);`
