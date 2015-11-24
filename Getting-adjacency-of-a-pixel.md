@@ -14,23 +14,21 @@ public class ExampleGetAdjacency{
    GrayScaleImage img = ImageFactory.createGrayScaleImage(8, 1024, 768);
    GrayScaleImage imgOut = ImageFactory.createGrayScaleImage(8, 1024, 768);
    //doing a media filter
-    for(int q=0; q < img.getSize(); q++){
-        int soma = 0;
-        for(int p: adj.getAdjacencyPixels(img, q)){
-           int x = p % img.getWidth();
-           int y = p / img.getWidth();
-           soma += img.getPixel(x, y);
+    for(int p=0; p < img.getSize(); p++){
+        int sum = 0;
+        for(int q: adj.getAdjacencyPixels(img, p)){
+           soma += img.getPixel(q);
        }
-        imgOut.setPixel(q, soma / adj.getSize());
+        imgOut.setPixel(p, sum / adj.getSize());
      }
       //alternatively
       for(int x=0; x < img.getWidth(); x++){
           for(int y=0; y < img.getHeight(); y++){
-            int soma = 0;
-            for(int p: adj.getAdjacencyPixels(img, x, y)){
-                soma += img.getPixel(p);
+            int sum = 0;
+            for(int q: adj.getAdjacencyPixels(img, x, y)){
+                soma += img.getPixel(q);
             }
-            imgOut.setPixel(x, y, soma / adj.getSize());
+            imgOut.setPixel(x, y, sum / adj.getSize());
          }
       }
 }
