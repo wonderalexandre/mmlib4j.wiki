@@ -24,15 +24,16 @@ and contains the values
 
 
 For example: get a other adjacency relation
-- `AdjacencyRelation adj = AdjacencyRelation.getAdjacency8(); \\8-connectivity`
-- `AdjacencyRelation adj = AdjacencyRelation.getCircular(distance); \\euclidean circle`
-- `AdjacencyRelation adj = AdjacencyRelation.getBox(width, height);`
-- `AdjacencyRelation adj = AdjacencyRelation.getHorizontal(line);`
-- `AdjacencyRelation adj = AdjacencyRelation.getVertical(row);`
-- `AdjacencyRelation adj= AdjacencyRelation.getCross(width, height);`
+- `AdjacencyRelation adj = AdjacencyRelation.getAdjacency8(); //8-connectivity`
+- `AdjacencyRelation adj = AdjacencyRelation.getCircular(distance); //euclidean circle`
+- `AdjacencyRelation adj = AdjacencyRelation.getBox(width, height); // rectangle`
+- `AdjacencyRelation adj = AdjacencyRelation.getHorizontal(line); //horizontal line`
+- `AdjacencyRelation adj = AdjacencyRelation.getVertical(row); //vertical line`
+- `AdjacencyRelation adj= AdjacencyRelation.getCross(width, height); //cross`
 
 
 
+An example of mean filtre using a 4-connectivity adjacency relation.
 
 ```java
 import mmlib4j.images.*;
