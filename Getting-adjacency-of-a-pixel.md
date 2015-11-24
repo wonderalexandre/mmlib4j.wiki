@@ -63,7 +63,7 @@ public class ExampleGetAdjacency{
          }
       }
 
-      //alternatively
+      //Again, alternatively
       for(int x=0; x < img.getWidth(); x++){
           for(int y=0; y < img.getHeight(); y++){
             int sum = 0;
