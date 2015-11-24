@@ -33,7 +33,7 @@ For example: get a other adjacency relation
 
 
 
-An example of mean filtre using a 4-connectivity adjacency relation.
+An example of mean filter using a 4-connectivity adjacency relation.
 
 ```java
 import mmlib4j.images.*;
@@ -41,9 +41,10 @@ public class ExampleGetAdjacency{
    
    AdjacencyRelation adj = AdjacencyRelation.getAdjacency4();
 
-   GrayScaleImage img = ImageFactory.createGrayScaleImage(8, 1024, 768);
-   GrayScaleImage imgOut = ImageFactory.createGrayScaleImage(8, 1024, 768);
-   //doing a media filter
+   GrayScaleImage img = ImageFactory.createGrayScaleImage(ImageFactory.DEPTH_8BITS, 1024, 768);
+   GrayScaleImage imgOut = ImageFactory.createGrayScaleImage(ImageFactory.DEPTH_8BITS, 1024, 768);
+
+   //doing a mean filter
     for(int p=0; p < img.getSize(); p++){
         int sum = 0;
         for(int q: adj.getAdjacencyPixels(img, p)){
