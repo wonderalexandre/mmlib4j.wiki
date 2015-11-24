@@ -1,11 +1,9 @@
-Using the `AdjacencyRelation` class to get Adjacency.
+Using the `AdjacencyRelation` class to get adjacency relation on pixels.
 
-The adjacency data are stored in a matrix.
+The adjacency relation data are stored in a deslocation matrix.
 
-For example: get a new four adjacency matrix.
+For example: get a new four adjacency relation.
 - `AdjacencyRelation adj = AdjacencyRelation.getAdjacency4();`
-- `AdjacencyRelation adj= AdjacencyRelation.getCross(8, 8);`
-- `AdjacencyRelation adj = AdjacencyRelation.getKAdjacency();`
 
 ```java
 import mmlib4j.images.*;
@@ -38,13 +36,10 @@ public class ExampleGetAdjacency{
 }
 ```
 
-For example: get a new eight adjacency matrix.
+For example: get a other adjacency relation
 - `AdjacencyRelation adj = AdjacencyRelation.getAdjacency8();`
-- `AdjacencyRelation adj = AdjacencyRelation.getCircular(1.5);`
-- `AdjacencyRelation adj = AdjacencyRelation.getBox(8, 8);`
-
-For example: get a new line adjacency matrix.
+- `AdjacencyRelation adj = AdjacencyRelation.getCircular(distance);`
+- `AdjacencyRelation adj = AdjacencyRelation.getBox(width, height);`
 - `AdjacencyRelation adj = AdjacencyRelation.getHorizontal(line);`
-
-For example: get a new row adjacency matrix.
 - `AdjacencyRelation adj = AdjacencyRelation.getVertical(row);`
+- `AdjacencyRelation adj= AdjacencyRelation.getCross(width, height);`
