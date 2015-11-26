@@ -40,9 +40,10 @@ import mmlib4j.images.*;
 import mmlib4j.images.impl.*;
 import mmlib4j.utils.*;
 public class ExampleMeanFilter{
+   public static void main(String args[]){
    
    AdjacencyRelation adj = AdjacencyRelation.getAdjacency4();
-
+   
    GrayScaleImage img = ImageFactory.createGrayScaleImage(ImageFactory.DEPTH_8BITS, 1024, 768);
    GrayScaleImage imgOut = ImageFactory.createGrayScaleImage(ImageFactory.DEPTH_8BITS, 1024, 768);
 
@@ -65,7 +66,7 @@ public class ExampleMeanFilter{
             imgOut.setPixel(x, y, sum / adj.getSize());
          }
       }
-
+      
       //Again, alternatively
       for(int x=0; x < img.getWidth(); x++){
           for(int y=0; y < img.getHeight(); y++){
@@ -78,6 +79,6 @@ public class ExampleMeanFilter{
              imgOut.setPixel(x, y, sum / adj.getSize());
          }
       }
-
+   }
 }
 ```
