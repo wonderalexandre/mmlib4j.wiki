@@ -23,8 +23,8 @@ public class Mean {
 		GrayScaleImage img;
 		img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
-		GrayScaleImage imgOut = LinearFilters.mean(img, AdjacencyRelation.getCircular(1.5));
-		WindowImages.show(imgOut, "Image out");
+		GrayScaleImage imgMean = LinearFilters.mean(img, AdjacencyRelation.getCircular(1.5));
+		WindowImages.show(imgMean, "mean");
 		
 	}
 }
@@ -93,8 +93,8 @@ public class Median {
          public static void main(String arg[]){		
 		GrayScaleImage img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
-		GrayScaleImage imgOut = LinearFilters.median(img, AdjacencyRelation.getCircular(1.5));
-		WindowImages.show(imgOut, "Image out");
+		GrayScaleImage imgMedian = LinearFilters.median(img, AdjacencyRelation.getCircular(1.5));
+		WindowImages.show(imgMedian, "median");
 		
 	}
 }
@@ -166,8 +166,8 @@ public class Erosion {
     public static void main(String arg[]){		
 		GrayScaleImage img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
-		GrayScaleImage imgIntermediary = MorphologicalOperatorsBasedOnSE.erosion(img,AdjacencyRelation.getCircular(1.5));
-		WindowImages.show(imgIntermediary, "Image out");
+		GrayScaleImage imgErosion = MorphologicalOperatorsBasedOnSE.erosion(img,AdjacencyRelation.getCircular(1.5));
+		WindowImages.show(imgErosion, "erosion");
     }
 }
 ```
@@ -234,7 +234,7 @@ public class Dilation {
 		GrayScaleImage img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
 		GrayScaleImage imgDilation = MorphologicalOperatorsBasedOnSE.dilation(img,AdjacencyRelation.getCircular(1.5));
-		WindowImages.show(imgDilation, "Image out");
+		WindowImages.show(imgDilation, "dilation");
     }
 }
 ```
@@ -302,7 +302,7 @@ public class morphologicalOpening {
 		GrayScaleImage img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
 		GrayScaleImage imgOpening =MorphologicalOperatorsBasedOnSE.opening(img,AdjacencyRelation.getCircular(1.5));
-		WindowImages.show(imgOpening, "Image opening");
+		WindowImages.show(imgOpening, "opening");
 	}
 }
 
@@ -370,7 +370,7 @@ public class morphologicalClosing {
 		GrayScaleImage img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
 		GrayScaleImage imgClosing =MorphologicalOperatorsBasedOnSE.closing(img,AdjacencyRelation.getCircular(1.5));
-		WindowImages.show(imgOut, "Image closing");
+		WindowImages.show(imgOut, "closing");
     }
 }
 
@@ -445,7 +445,7 @@ public class asfOpenClose {
 		}
 		GrayScaleImage imgOpenClose = MorphologicalOperatorsBasedOnSE.asfOpenClose(imgNoised,adjs);
 		WindowImages.show(img, "Image in");
-        WindowImages.show(imgOpenClose, "Image open-close"); 
+        WindowImages.show(imgOpenClose, "open-close"); 
 		
 	}
 }
@@ -521,7 +521,7 @@ public class asfCloseOpen {
 		}
 		GrayScaleImage imgCloseOpen = MorphologicalOperatorsBasedOnSE.asfCloseOpen(imgNoised,adjs);
 		WindowImages.show(img, "Image in");
-        WindowImages.show(imgCloseOpen, "Image close-open"); 
+        WindowImages.show(imgCloseOpen, "close-open"); 
 		
 	}
 }
