@@ -91,8 +91,7 @@ import mmlib4j.utils.AdjacencyRelation;
 
 public class Median {
          public static void main(String arg[]){		
-		GrayScaleImage img;
-		img = ImageBuilder.openGrayImage();
+		GrayScaleImage img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
 		GrayScaleImage imgOut = LinearFilters.median(img, AdjacencyRelation.getCircular(1.5));
 		WindowImages.show(imgOut, "Image out");
@@ -165,8 +164,7 @@ import mmlib4j.utils.AdjacencyRelation;
 import mmlib4j.utils.ImageBuilder;
 public class Erosion {
     public static void main(String arg[]){		
-		GrayScaleImage img;
-		img = ImageBuilder.openGrayImage();
+		GrayScaleImage img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
 		GrayScaleImage imgIntermediary = MorphologicalOperatorsBasedOnSE.erosion(img,AdjacencyRelation.getCircular(1.5));
 		WindowImages.show(imgIntermediary, "Image out");
@@ -233,11 +231,10 @@ import mmlib4j.utils.AdjacencyRelation;
 import mmlib4j.utils.ImageBuilder;
 public class Dilation {
     public static void main(String arg[]){		
-		GrayScaleImage img;
-		img = ImageBuilder.openGrayImage();
+		GrayScaleImage img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
-                GrayScaleImage imgIntermediary = MorphologicalOperatorsBasedOnSE.dilation(img,AdjacencyRelation.getCircular(1.5));
-                WindowImages.show(imgIntermediary, "Image out");
+		GrayScaleImage imgDilation = MorphologicalOperatorsBasedOnSE.dilation(img,AdjacencyRelation.getCircular(1.5));
+		WindowImages.show(imgDilation, "Image out");
     }
 }
 ```
@@ -302,20 +299,10 @@ import mmlib4j.utils.AdjacencyRelation;
 
 public class morphologicalOpening {
       public static void main(String arg[]){		
-		GrayScaleImage img;
-                
-		img = ImageBuilder.openGrayImage();
+		GrayScaleImage img = ImageBuilder.openGrayImage();
 		WindowImages.show(img, "Image in");
-                GrayScaleImage imgIntermedian =MorphologicalOperatorsBasedOnSE.erosion(img,AdjacencyRelation.getCircular(1.5));
-                WindowImages.show(imgIntermedian, "Image intermedian");
-                GrayScaleImage imgOut = MorphologicalOperatorsBasedOnSE.dilation(imgIntermedian, AdjacencyRelation.getCircular(1.5));
-		WindowImages.show(imgOut, "Image out");
-                
-                //alternatively
-                WindowImages.show(img, "Image in");
-                imgOut =MorphologicalOperatorsBasedOnSE.opening(img,AdjacencyRelation.getCircular(1.5));
-                WindowImages.show(imgOut, "Image intermedian");
-		
+		GrayScaleImage imgOpening =MorphologicalOperatorsBasedOnSE.opening(img,AdjacencyRelation.getCircular(1.5));
+		WindowImages.show(imgOpening, "Image opening");
 	}
 }
 
@@ -380,12 +367,10 @@ import mmlib4j.utils.AdjacencyRelation;
 
 public class morphologicalClosing {
     public static void main(String arg[]){		
-            GrayScaleImage img;
-            img = ImageBuilder.openGrayImage();
-            WindowImages.show(img, "Image in");
-            imgOut =MorphologicalOperatorsBasedOnSE.closing(img,AdjacencyRelation.getCircular(1.5));
-            WindowImages.show(imgOut, "Image intermedian");
-            
+		GrayScaleImage img = ImageBuilder.openGrayImage();
+		WindowImages.show(img, "Image in");
+		GrayScaleImage imgClosing =MorphologicalOperatorsBasedOnSE.closing(img,AdjacencyRelation.getCircular(1.5));
+		WindowImages.show(imgOut, "Image closing");
     }
 }
 
@@ -452,15 +437,15 @@ import mmlib4j.gui.WindowImages;
 
 public class asfOpenClose {
 	public static void main(String[] args) {
-		SimpleLinkedList<AdjacencyRelation> teste = new SimpleLinkedList<AdjacencyRelation>();
+		SimpleLinkedList<AdjacencyRelation> adjs = new SimpleLinkedList<AdjacencyRelation>();
 		GrayScaleImage img = ImageBuilder.openGrayImage();
 		GrayScaleImage imgNoised=ImageBuilder.openGrayImage();
 		for(int p=0; p < img.getSize(); p++){
-			teste.add(AdjacencyRelation.getCircular(1.5));
+			adjs.add(AdjacencyRelation.getCircular(1.5));
 		}
-		GrayScaleImage imgOut = MorphologicalOperatorsBasedOnSE.asfOpenClose(imgNoised,teste);
+		GrayScaleImage imgOpenClose = MorphologicalOperatorsBasedOnSE.asfOpenClose(imgNoised,adjs);
 		WindowImages.show(img, "Image in");
-        	WindowImages.show(imgOut, "Image Out"); 
+        WindowImages.show(imgOpenClose, "Image open-close"); 
 		
 	}
 }
@@ -528,15 +513,15 @@ import mmlib4j.gui.WindowImages;
 
 public class asfCloseOpen {
 	public static void main(String[] args) {
-		SimpleLinkedList<AdjacencyRelation> teste = new SimpleLinkedList<AdjacencyRelation>();
+		SimpleLinkedList<AdjacencyRelation> adjs = new SimpleLinkedList<AdjacencyRelation>();
 		GrayScaleImage img = ImageBuilder.openGrayImage();
 		GrayScaleImage imgNoised=ImageBuilder.openGrayImage();
 		for(int p=0; p < img.getSize(); p++){
-			teste.add(AdjacencyRelation.getCircular(1.5));
+			adjs.add(AdjacencyRelation.getCircular(1.5));
 		}
-		GrayScaleImage imgOut = MorphologicalOperatorsBasedOnSE.asfCloseOpen(imgNoised,teste);
+		GrayScaleImage imgCloseOpen = MorphologicalOperatorsBasedOnSE.asfCloseOpen(imgNoised,adjs);
 		WindowImages.show(img, "Image in");
-        	WindowImages.show(imgOut, "Image Out"); 
+        WindowImages.show(imgCloseOpen, "Image close-open"); 
 		
 	}
 }
@@ -618,7 +603,7 @@ import mmlib4j.utils.QualityEstimationIndexes;
 
 	GrayScaleImage imgIn= ImageBuilder.openGrayImage();
         GrayScaleImage imgOut= ImageBuilder.openGrayImage();
-	int sum=0;
+	    int sum=0;
         for(int y=0; y < imgIn.getHeight(); y++){
             for(int x=0; x < imgIn.getWidth(); x++){
                int Pout=imgOut.getPixel(x, y);
@@ -630,7 +615,7 @@ import mmlib4j.utils.QualityEstimationIndexes;
 	System.out.Print("MSE ="+df.format(mse));
 
 	//alternatively
-        System.out.Print("MSE ="+ QualityEstimationIndexes.mse(imgIn, imgOut));
+    //System.out.Print("MSE ="+ QualityEstimationIndexes.mse(imgIn, imgOut));
     }
    }
 
@@ -678,7 +663,7 @@ import mmlib4j.utils.QualityEstimationIndexes;
 	System.out.Print("SNR ="+df.format(snr));
 
  	//alternatively
-        System.out.Print("SNR ="+QualityEstimationIndexes.snr(imgIn, imgOut));
+        //System.out.Print("SNR ="+QualityEstimationIndexes.snr(imgIn, imgOut));
     }
    }
 
@@ -727,7 +712,7 @@ import mmlib4j.utils.QualityEstimationIndexes;
 	System.out.Print("PSNR = "+df.format(psnr));
 
 	//alternatively
-        System.out.Print("PSNR = "+QualityEstimationIndexes.psnr(imgIn, imgOut));
+        //System.out.Print("PSNR = "+QualityEstimationIndexes.psnr(imgIn, imgOut));
     }
    }
 
@@ -917,4 +902,3 @@ public class NoiseFiltering {
 
 
 ```
-
