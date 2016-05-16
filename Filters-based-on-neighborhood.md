@@ -1,16 +1,15 @@
-# Linear Filters
+# Filters based on neighborhood
 
-Using `LinearFilters` class to reduce the noise in the images.
-
-This class has 2 kinds of linear filters, the mean filter and the median filter.
+Filters based on neighborhood are available in `Linear Filters` and `Morphological Operators BasedOnSE` classes.
 
 ### Mean Filter
 
-Mean filtering is a simple, intuitive and easy way to implement method of smoothing images, i.e. reducing the amount of intensity variation between one pixel and the next one. It is often used to reduce noise in images.
+Mean filtering is a simple, intuitive and easy way to implement method of smoothing images, i.e. reducing the amount of intensity variation between one pixel and the next one. 
 
-This filter is represented by `public static GrayScaleImage mean(GrayScaleImage img, AdjacencyRelation adj);` method.
+This filter is represented by `public static GrayScaleImage mean(GrayScaleImage img, AdjacencyRelation adj);` or 
+`public static GrayScaleImage median(GrayScaleImage img, AdjacencyRelation adj, GrayScaleImage imgOut);` methods.
 
-For example: Using the mean filter in a noisy image.
+For example: 
 
 ```java
 import mmlib4j.gui.WindowImages;
@@ -20,12 +19,13 @@ import mmlib4j.filtering.LinearFilters;
 import mmlib4j.utils.AdjacencyRelation;
 public class Mean {
      public static void main(String arg[]){		
-		GrayScaleImage img;
-		img = ImageBuilder.openGrayImage();
-		WindowImages.show(img, "Image in");
-		GrayScaleImage imgMean = LinearFilters.mean(img, AdjacencyRelation.getCircular(1.5));
-		WindowImages.show(imgMean, "mean");
+		GrayScaleImage img = ImageBuilder.openGrayImage();
+		WindowImages.show(img, "Input image");
 		
+		AdjacencyRelation adj = AdjacencyRelation.getCircular(1.5); 
+		
+		GrayScaleImage imgMean = LinearFilters.mean(img, adj);
+		WindowImages.show(imgMean, "Mean image");
 	}
 }
 ```
