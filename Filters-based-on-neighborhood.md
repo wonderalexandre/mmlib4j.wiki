@@ -1,6 +1,6 @@
 # Filters based on neighborhood
 
-Filters based on neighborhood are available in `Linear Filters` and `Morphological Operators BasedOnSE` classes.
+Filters based on neighborhood are available in `LinearFilters` and `MorphologicalOperatorsBasedOnSE` classes.
 
 ### Mean Filter
 
@@ -57,4 +57,3 @@ public class Median {
 	}
 }
 ```
-
